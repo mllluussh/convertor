@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7ff">
+    <title>Moneta — Конвертер валют</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Moneta — главная">
+            <span class="brand-icon">₥</span>
+            <span>moneta</span>
+        </a>
+        <div class="topbar-note">
+            <span class="online-dot"></span>
+            <span>Удобно. Быстро. Понятно.</span>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">КОНВЕРТЕР ВАЛЮТ</p>
+                <h1>Деньги любят<br><span>точность.</span></h1>
+                <p class="hero-text">Узнайте, сколько вы получите при обмене валют. Просто выберите валюты и введите сумму.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-circle art-circle-one"></div>
+                <div class="art-circle art-circle-two"></div>
+                <div class="coin coin-back">€</div>
+                <div class="coin coin-front">$</div>
+                <div class="art-spark spark-one">✦</div>
+                <div class="art-spark spark-two">✧</div>
+            </div>
+        </section>
+
+        <section class="layout">
+            <section class="converter-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="card-kicker">ВАШ ОБМЕН</p>
+                        <h2>Конвертировать</h2>
+                    </div>
+                    <span class="card-symbol">⇄</span>
+                </div>
+
+                <form id="converterForm">
+                    <label class="field-label" for="fromAmount">У меня есть</label>
+                    <div class="money-field">
+                        <div class="amount-wrap">
+                            <input id="fromAmount" type="number" min="0" step="any" value="1000" inputmode="decimal" required>
+                            <span id="fromName" class="currency-name">Доллар США</span>
+                        </div>
+                        <select id="fromCurrency" aria-label="Исходная валюта">
+                            <option value="USD" selected>USD</option>
+                            <option value="KGS">KGS</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="RUB">RUB</option>
+                            <option value="KZT">KZT</option>
+                            <option value="TRY">TRY</option>
+                            <option value="CNY">CNY</option>
+                            <option value="JPY">JPY</option>
+                        </select>
+                    </div>
+
+                    <div class="swap-row">
+                        <span class="swap-line"></span>
+                        <button class="swap-button" id="swapButton" type="button" aria-label="Поменять валюты местами">⇅</button>
+                        <span class="swap-line"></span>
+                    </div>
+
+                    <label class="field-label" for="toCurrency">Я получу</label>
+                    <div class="money-field result-field">
+                        <div class="amount-wrap">
+                            <output id="toAmount" class="result-amount" aria-live="polite">—</output>
+                            <span id="toName" class="currency-name">Кыргызский сом</span>
+                        </div>
+                        <select id="toCurrency" aria-label="Итоговая валюта">
+                            <option value="USD">USD</option>
+                            <option value="KGS" selected>KGS</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="RUB">RUB</option>
+                            <option value="KZT">KZT</option>
+                            <option value="TRY">TRY</option>
+                            <option value="CNY">CNY</option>
+                            <option value="JPY">JPY</option>
+                        </select>
+                    </div>
+
+                    <button class="convert-button" type="submit">
+                        <span>Рассчитать сумму</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </form>
+                <p id="formMessage" class="form-message" role="status">Введите сумму для расчёта.</p>
+            </section>
+
+            <aside class="side-column">
+                <section class="rate-card">
+                    <div class="rate-top">
+                        <span class="rate-icon">↗</span>
+                        <span class="rate-caption">ТЕКУЩИЙ КУРС</span>
+                    </div>
+                    <p id="rateValue" class="rate-value">Загрузка курса…</p>
+                    <p class="rate-description">Ориентировочный курс обмена</p>
+                    <div class="rate-divider"></div>
+                    <p class="updated-label">ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ</p>
+                    <p id="updatedValue" class="updated-value">Проверяем данные…</p>
+                </section>
+
+                <section class="tip-card">
+                    <div class="tip-illustration" aria-hidden="true">
+                        <span class="tip-star">✦</span>
+                        <span class="tip-wallet">▰</span>
+                        <span class="tip-dot"></span>
+                    </div>
+                    <h3>Маленький совет</h3>
+                    <p>Перед обменом сравните курс в нескольких банках — итоговая сумма может отличаться.</p>
+                </section>
+            </aside>
+        </section>
+
+        <footer class="footer">
+            <span>moneta</span>
+            <span>Курсы могут меняться в течение дня.</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
